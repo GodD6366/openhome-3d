@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-import { MAX_SIZE } from './humidifier.js';
-import { PRO2_HEIGHT } from './speaker-pro2.js';
+import { MAX_SIZE } from './humidifier.ts';
+import { PRO2_HEIGHT } from './speaker-pro2.ts';
 
-import type { ModelSpec } from './kit.js';
+import type { ModelSpec } from './kit.ts';
 
 export interface ModelEffect {
   kind: 'heat' | 'cool' | 'fan' | 'dry' | 'extract' | 'purify' | 'humidify' | 'sound' | 'screen' |

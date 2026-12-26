@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-import { shell } from './detail.js';
-import { SIGNS, parts } from './kit.js';
+import { shell } from './detail.ts';
+import { SIGNS, parts } from './kit.ts';
 
-import type { ModelDefinition, ModelKit } from './kit.js';
+import type { ModelDefinition, ModelKit } from './kit.ts';
 
 export const MAX_SIZE = { width: 330, depth: 330, height: 850 };
 const WHITE = 0xf4f4f3, ALLOY = 0xb7b9bb, FAN = 0x1c1c20;

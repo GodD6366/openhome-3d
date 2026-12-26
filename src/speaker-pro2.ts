@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
-import { SIGNS } from './kit.js';
+import { SIGNS } from './kit.ts';
 
-import type { ModelKit } from './kit.js';
+import type { ModelKit } from './kit.ts';
 
 // 音箱外包尺寸为 165 × 165 × 158.7 mm，底面削平。
 export const PRO2_HEIGHT = .1587;

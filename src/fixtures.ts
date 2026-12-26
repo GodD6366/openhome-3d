@@ -1,6 +1,6 @@
-import { GREY, INK, IVORY, SIGNS, SILVER, STEEL, WHITE, defineModels } from './kit.js';
+import { GREY, INK, IVORY, SIGNS, SILVER, STEEL, WHITE, defineModels } from './kit.ts';
 
-import type { ModelKit } from './kit.js';
+import type { ModelKit } from './kit.ts';
 
 /** 精简时收掉风口背后的吊顶厚度，格栅位置、气流起点和点击位置保持一致。 */
 function outlet({ b, w, variant, height: heightMm, depth: depthMm }: ModelKit, compact = false) {

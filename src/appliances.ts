@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 
-import { airer } from './airer.js';
-import { controls, disc, grille, lens, shell } from './detail.js';
-import { humidifier } from './humidifier.js';
-import { BLACK, GLASS, GREY, INK, IVORY, SILVER, STEEL, WHITE, defineModels } from './kit.js';
+import { airer } from './airer.ts';
+import { controls, disc, grille, lens, shell } from './detail.ts';
+import { humidifier } from './humidifier.ts';
+import { BLACK, GLASS, GREY, INK, IVORY, SILVER, STEEL, WHITE, defineModels } from './kit.ts';
 
-import type { ModelKit } from './kit.js';
+import type { ModelKit } from './kit.ts';
 
 /** 滚筒舱门朝 +Z，统一半径和圆心，适配独立、双区和壁挂机身。 */
 function porthole({ add }: ModelKit, x: number, y: number, front: number, r: number, finish: number) {

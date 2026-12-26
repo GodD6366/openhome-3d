@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-import { disc } from './detail.js';
-import { GREY, INK, IVORY, SIGNS, SILVER, STEEL, WHITE, defineModels } from './kit.js';
+import { disc } from './detail.ts';
+import { GREY, INK, IVORY, SIGNS, SILVER, STEEL, WHITE, defineModels } from './kit.ts';
 
-import type { ModelKit } from './kit.js';
+import type { ModelKit } from './kit.ts';
 
 const CHARCOAL = 0x212122, CHROME = 0xb6b9b8, LINEN = 0xe8e5db;
 type Point = [number, number, number];

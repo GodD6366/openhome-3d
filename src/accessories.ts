@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-import { controls, disc, shell } from './detail.js';
-import { BLACK, GREY, INK, SIGNS, SILVER, STEEL, WHITE, defineModels } from './kit.js';
+import { controls, disc, shell } from './detail.ts';
+import { BLACK, GREY, INK, SIGNS, SILVER, STEEL, WHITE, defineModels } from './kit.ts';
 
-import type { ModelKit } from './kit.js';
+import type { ModelKit } from './kit.ts';
 
 /** 插座的设备版本决定外壳和插孔，不替换它供电的电器。 */
 function smartPlug(kit: ModelKit) {

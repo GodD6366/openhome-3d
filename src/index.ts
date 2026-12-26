@@ -1,20 +1,20 @@
 import * as THREE from 'three';
 
-import { accessories } from './accessories.js';
-import { appliances } from './appliances.js';
-import { bathroom } from './bathroom.js';
-import { bedroom } from './bedroom.js';
-import { fixtures } from './fixtures.js';
-import { defineModels, makeKit, STONE } from './kit.js';
-import { kitchen } from './kitchen.js';
-import { living } from './living.js';
-import { office } from './office.js';
+import { accessories } from './accessories.ts';
+import { appliances } from './appliances.ts';
+import { bathroom } from './bathroom.ts';
+import { bedroom } from './bedroom.ts';
+import { fixtures } from './fixtures.ts';
+import { defineModels, makeKit, STONE } from './kit.ts';
+import { kitchen } from './kitchen.ts';
+import { living } from './living.ts';
+import { office } from './office.ts';
 
-import type { ModelDefinition, ModelMesh, ModelSpec } from './kit.js';
+import type { ModelDefinition, ModelMesh, ModelSpec } from './kit.ts';
 
-export { createModelEffect } from './effects.js';
-export type { ModelEffect } from './effects.js';
-export type { ModelDefinition, ModelKit, ModelMesh, ModelSpec, ModelState } from './kit.js';
+export { createModelEffect } from './effects.ts';
+export type { ModelEffect } from './effects.ts';
+export type { ModelDefinition, ModelKit, ModelMesh, ModelSpec, ModelState } from './kit.ts';
 
 /** One registration site for both the runtime and the offline catalog. */
 export const MODEL_GROUPS = Object.freeze({
@@ -77,6 +77,6 @@ export function createModel(spec: ModelSpec, definition = component(spec.model))
 }
 
 // Host scene geometry uses the same basis as the catalog models.
-export { OAK, parts, SIGNS } from './kit.js';
-export { bathOutline, haloGlass } from './bath-details.js';
-export { FLUSH_DOOR_HEIGHT, flushDoor, MIRROR_SIZE, mirrorGlass } from './living.js';
+export { OAK, parts, SIGNS } from './kit.ts';
+export { bathOutline, haloGlass } from './bath-details.ts';
+export { FLUSH_DOOR_HEIGHT, flushDoor, MIRROR_SIZE, mirrorGlass } from './living.ts';

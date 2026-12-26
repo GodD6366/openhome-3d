@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
-import { bathDetails, ceramicVanity, haloMirror, handShower } from './bath-details.js';
-import { BLACK, GREY, INK, IVORY, OAK, SIGNS, SILVER, STEEL, STONE, WHITE, defineModels } from './kit.js';
+import { bathDetails, ceramicVanity, haloMirror, handShower } from './bath-details.ts';
+import { BLACK, GREY, INK, IVORY, OAK, SIGNS, SILVER, STEEL, STONE, WHITE, defineModels } from './kit.ts';
 
 export const bathroom = defineModels({
   ...bathDetails,

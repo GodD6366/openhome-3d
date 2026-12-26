@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { BLACK, GREY, INK, IVORY, OAK, SIGNS, SILVER, STEEL, STONE, WHITE, defineModels } from './kit.js';
+import { BLACK, GREY, INK, IVORY, OAK, SIGNS, SILVER, STEEL, STONE, WHITE, defineModels } from './kit.ts';
 
 const FLAX = 0xe1d9c8, SEAM = 0xbcb09d;
 const LINENS = {

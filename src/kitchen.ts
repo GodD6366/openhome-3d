@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-import { controls, disc, shell } from './detail.js';
-import { BLACK, GREY, INK, IVORY, OAK, SIGNS, SILVER, STEEL, STONE, WHITE, parts, defineModels, plainCounter } from './kit.js';
+import { controls, disc, shell } from './detail.ts';
+import { BLACK, GREY, INK, IVORY, OAK, SIGNS, SILVER, STEEL, STONE, WHITE, parts, defineModels, plainCounter } from './kit.ts';
 
-import type { ModelKit } from './kit.js';
+import type { ModelKit } from './kit.ts';
 
 /** 木饰面沿进深和接缝烘焙遮蔽。背板、侧板和上下沿分开受光，不增加实时光源。 */
 function walnutLining({ add }: ModelKit, width: number, bottom: number, top: number, back: number, front: number) {

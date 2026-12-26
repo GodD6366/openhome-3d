@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 
-import { controls, disc, speaker } from './detail.js';
-import { BLACK, GLASS, GREY, INK, IVORY, OAK, PIPING, SAND, SIGNS, SILVER, STEEL, STONE, WALNUT, WHITE, defineModels, plainCounter } from './kit.js';
-import { sofaTable } from './sofa-table.js';
-import { speakerPro2 } from './speaker-pro2.js';
+import { controls, disc, speaker } from './detail.ts';
+import { BLACK, GLASS, GREY, INK, IVORY, OAK, PIPING, SAND, SIGNS, SILVER, STEEL, STONE, WALNUT, WHITE, defineModels, plainCounter } from './kit.ts';
+import { sofaTable } from './sofa-table.ts';
+import { speakerPro2 } from './speaker-pro2.ts';
 
-import type { ModelDefinition, ModelKit } from './kit.js';
+import type { ModelDefinition, ModelKit } from './kit.ts';
 
 function panel({ b, variant }: ModelKit) {
   b(0, 0, 0, .17, .09, .032, INK, .008);

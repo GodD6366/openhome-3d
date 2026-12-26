@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
-import { GREY, parts, SIGNS, SILVER, STEEL, WHITE } from './kit.js';
+import { GREY, parts, SIGNS, SILVER, STEEL, WHITE } from './kit.ts';
 
-import type { ModelDefinition } from './kit.js';
+import type { ModelDefinition } from './kit.ts';
 
 /** 顶槽下沿为零点，drop 为从收起到放下的行程百分比。吊索伸缩，杆身保持原有厚度。 */
 export const airer: ModelDefinition = {

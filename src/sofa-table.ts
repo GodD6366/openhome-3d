@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
-import { BLACK, SIGNS } from './kit.js';
+import { BLACK, SIGNS } from './kit.ts';
 
-import type { ModelKit } from './kit.js';
+import type { ModelKit } from './kit.ts';
 
 const CREAM = 0xfff5df, PANEL = 0xede2cc, RECESS = 0x302821;
 

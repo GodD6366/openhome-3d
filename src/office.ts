@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { BLACK, GLASS, GREY, INK, IVORY, SIGNS, SILVER, STEEL, STONE, WALNUT, WHITE, defineModels } from './kit.js';
+import { BLACK, GLASS, GREY, INK, IVORY, SIGNS, SILVER, STEEL, STONE, WALNUT, WHITE, defineModels } from './kit.ts';
 
 export const office = defineModels({
   board: {

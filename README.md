@@ -15,7 +15,7 @@ pnpm --silent run models curtain
 
 最后两条命令返回 JSON。查询单个模型时会额外计算默认姿态下的包围盒，单位毫米。未注册的键返回空数组并以非零状态退出。给 AI 扩展模型时先读 [建模 Skill](skills/openhome-3d/SKILL.md)。
 
-在支持 TypeScript 的 pnpm 工作区中把本仓库置于 packages/openhome-3d，宿主声明 `"openhome-3d": "workspace:*"`，安装同一版本的 three。包入口直接使用源码，编辑后随宿主重新编译。独立执行 `pnpm build` 可生成 ESM 和类型声明，Node 脚本可从 `./dist/index.js` 引入。使用示例如下。
+在支持 TypeScript 的 pnpm 工作区中把本仓库置于 packages/openhome-3d，宿主声明 `"openhome-3d": "workspace:*"`，安装同一版本的 three。包入口直接使用 TypeScript 源码，编辑后随宿主重新编译。只做类型检查的宿主请在 tsconfig 启用 `noEmit` 与 `allowImportingTsExtensions`。独立执行 `pnpm build` 可生成 ESM 和类型声明，Node 脚本可从 `./dist/index.js` 引入。使用示例如下。
 
 ```ts
 import * as THREE from 'three';

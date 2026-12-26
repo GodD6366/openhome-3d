@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
-import { BLACK, INK, SILVER } from './kit.js';
+import { BLACK, INK, SILVER } from './kit.ts';
 
-import type { ModelKit } from './kit.js';
+import type { ModelKit } from './kit.ts';
 
 /** 按水平截面放样，立面转角和上下沿可以有不同的圆角。 */
 export function shell({ add }: ModelKit, width: number, height: number, depth: number, radius: number,
