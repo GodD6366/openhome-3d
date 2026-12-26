@@ -1,0 +1,21 @@
+{
+  "name": "openhome-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parametric Three.js home models and device effects",
+  "license": "SEE LICENSE IN LICENSE",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "pnpm run build && node scripts/check.mjs",
+    "models": "tsc -p tsconfig.json && node scripts/catalog.mjs"
+  },
+  "peerDependencies": { "three": "0.180.0" },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "three": "0.180.0",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "pnpm@10.15.1"
+}
