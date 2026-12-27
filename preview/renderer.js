@@ -59,6 +59,7 @@ export function createViewer(viewport) {
     if (view === '3d' && mesh.name === 'camera') direction.set(.29, .15, 1);
     if (view === '3d' && mesh.name === 'sink') direction.set(.45, 1.64, 1);
     if (view === '3d' && mesh.name === 'evo2') direction.x *= -1;
+    if (view === '3d' && mesh.name === 'rtx5080Fe') direction.set(-.49, .33, 1);
     if (view === '3d' && size.y < size.z * .18) direction.y = 1.4;
     if (view === '3d' && ['airer', 'ceiling', 'downlight', 'spot', 'bathFan'].includes(mesh.name)) direction.y = -1.4;
     camera.position.copy(direction.normalize().multiplyScalar(10)).add(controls.target);

@@ -8,6 +8,10 @@ function shop(name, id, kind = 'product') {
 }
 
 export const products = {
+  rtx5080Fe: {
+    name: 'NVIDIA GeForce RTX 5080 Founders Edition', kind: 'product',
+    url: 'https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/',
+  },
   evo2: { name: '飞牛 EVO2 双盘位 NAS', kind: 'product', url: 'https://fnnas.com/product/evo2' },
   evo4: { name: '飞牛 EVO4 四盘位 NAS', kind: 'product', url: 'https://fnnas.com/product/evo4' },
   washer: mi('米家双区洗衣机 Pro 双洗烘 10kg', 'mibx5.washer.x13'),

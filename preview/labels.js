@@ -25,6 +25,7 @@ export const labels = {
   tv: '电视机', gate: '安全门栏', playpen: '儿童围栏', highchair: '儿童餐椅', mat: '地垫',
   board: '洞洞板', blind: '百叶窗', desk: '升降书桌', monitor: '显示器', laptop: '笔记本电脑',
   tablet: '平板电脑', evo2: '飞牛 EVO2 NAS', evo4: '飞牛 EVO4 NAS', computer: '电脑主机',
+  rtx5080Fe: '英伟达 RTX 5080 FE 公版显卡',
   officeChair: '办公椅', shelves: '置物架',
 };
 

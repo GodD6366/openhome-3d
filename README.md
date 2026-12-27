@@ -64,6 +64,7 @@ component('airer').sync?.(rack, { selected: false, drops: [40] });
 | 卫浴配件 | `tiledWall`、`bathWindow`、`tissuePouch` 挂式抽纸、`showerDrain` |
 | 餐区 | `door`（`flush` 柜墙隐形门，高度与门洞一致） |
 | 厨房和书房 | `oven` 独立微蒸烤一体机、`waterHeater`、`rice`、`fridge`、`dishwasher`、`desk`、`laptop`、`tablet`、`computer`、`evo2` 和 `evo4` 飞牛 NAS |
+| 显卡 | `rtx5080Fe` [NVIDIA GeForce RTX 5080 Founders Edition](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/)，304 × 137 × 40 mm，双风扇朝 +Z，接口在左端。风扇静止，挡板折耳按卡身尺寸简化。 |
 
 用 `Object.keys(COMPONENTS)` 列出当前版本的全部模型。按实际安装尺寸设置 `width`、`height`、`depth`，再由宿主绑定设备和位置。示例只需组件键和外观参数，请勿附上家庭采购清单、序列号或实体 ID。
 

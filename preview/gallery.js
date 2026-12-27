@@ -171,5 +171,6 @@ for (const { id, model, definition } of models) {
   }
 }
 query.oninput = source.onchange = kind.onchange = filter;
+query.value = new URLSearchParams(location.search).get('q') ?? '';
 $('reset').onclick = () => { group = query.value = source.value = kind.value = ''; filter(); query.focus(); };
 filter();

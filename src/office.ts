@@ -2,6 +2,7 @@ import * as THREE from 'three';
 
 import { buildEvo } from './evo.ts';
 import { BLACK, GLASS, GREY, INK, IVORY, SIGNS, SILVER, STEEL, STONE, WALNUT, WHITE, defineModels } from './kit.ts';
+import { buildRtx5080Fe, RTX_5080_FE } from './rtx5080-fe.ts';
 
 export const office = defineModels({
   board: {
@@ -73,6 +74,7 @@ export const office = defineModels({
   },
   evo2: { defaults: { width: 114, height: 124, depth: 165 }, build: buildEvo },
   evo4: { defaults: { width: 185, height: 124, depth: 165 }, build: buildEvo },
+  rtx5080Fe: { defaults: RTX_5080_FE, build: buildRtx5080Fe },
   computer: {
     build({ b, c }) {
       b(0, .011, 0, .214, .483, .446, WHITE, .015);
