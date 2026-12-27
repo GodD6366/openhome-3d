@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+import { buildEvo } from './evo.ts';
 import { BLACK, GLASS, GREY, INK, IVORY, SIGNS, SILVER, STEEL, STONE, WALNUT, WHITE, defineModels } from './kit.ts';
 
 export const office = defineModels({
@@ -70,6 +71,8 @@ export const office = defineModels({
       b(0, .097, .023, .228, .159, .015, INK, .007, -.218);
     },
   },
+  evo2: { defaults: { width: 114, height: 124, depth: 165 }, build: buildEvo },
+  evo4: { defaults: { width: 185, height: 124, depth: 165 }, build: buildEvo },
   computer: {
     build({ b, c }) {
       b(0, .011, 0, .214, .483, .446, WHITE, .015);
