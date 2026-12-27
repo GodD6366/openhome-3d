@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型库 · openhome-3d</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{"three":"./three/build/three.module.min.js","three/addons/":"./three/examples/jsm/"}}
+</script>
+<header>
+  <div class="brand">
+    <svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#156451" d="M1 10 16 1l15 9-15 9z"/><path fill="#2c9377" d="M1 13l14 8v12L1 25z"/><path fill="#71c9a2" d="m17 21 14-8v12l-14 8z"/></svg>
+    openhome-3d
+  </div>
+  <label class="search">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" id="q" placeholder="搜索名称、模型键或变体" aria-label="搜索模型">
+  </label>
+</header>
+<main>
+  <div class="heading">
+    <h1>模型库 <small id="count" aria-live="polite"></small></h1>
+    <select id="kind" aria-label="模型特性">
+      <option value="">全部特性</option><option value="sync">支持状态切换</option>
+      <option value="variants">多种外观</option><option value="compact">支持简化</option>
+      <option value="overhead">顶部安装</option><option value="light">灯光</option>
+    </select>
+  </div>
+  <nav id="groups" aria-label="模型分类"></nav>
+  <div id="grid"></div>
+  <p id="empty" hidden>没有符合条件的模型。<button id="reset">清除筛选</button></p>
+  <p id="error" role="alert" hidden>无法启动 3D 预览，请检查浏览器的 WebGL 2 支持。</p>
+</main>
+<dialog aria-labelledby="title">
+  <div id="viewport">
+    <button id="close" aria-label="关闭预览">×</button>
+    <div id="angles" aria-label="视角">
+      <button data-view="3d">立体</button><button data-view="front">正面</button>
+      <button data-view="back">背面</button><button data-view="left">左侧</button>
+      <button data-view="right">右侧</button><button data-view="top">顶部</button>
+    </div>
+  </div>
+  <section>
+    <small id="category"></small>
+    <h2 id="title"></h2>
+    <code id="key"></code>
+    <p id="size"></p>
+    <select id="variant" aria-label="外观变体"></select>
+    <button id="toggle">切换状态</button>
+    <p class="help">拖动旋转，滚轮或双指缩放。选择视角可重置缩放。</p>
+  </section>
+</dialog>
+<script type="module" src="./gallery.js"></script>
+</html>

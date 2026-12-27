@@ -1,0 +1,63 @@
+:root { font: 15px/1.5 system-ui, sans-serif; color: #1a302c; background: #f7f9f8; --green: #106950; --line: #dce5e1; }
+* { box-sizing: border-box; }
+body,h1,h2,p { margin: 0; }
+button,select,input { font: inherit; color: inherit; border: 0; background: none; min-width: 0; }
+button,select { cursor: pointer; }
+:focus-visible { outline: 3px solid #41b995; outline-offset: 2px; }
+header,.heading,.brand,.search,nav,#angles { display: flex; align-items: center; }
+header,.heading { justify-content: space-between; gap: 14px; }
+header { padding: 18px max(5%, (100% - 1392px)/2); background: white; border-bottom: 1px solid var(--line); }
+.brand { font-size: 21px; font-weight: 720; letter-spacing: -.7px; gap: 10px; }
+.search { width: min(420px, 55%); gap: 9px; padding: 10px 15px; background: #f2f5f4; color: #607670; border-radius: 12px; }
+.search input { flex: 1; outline: none; color: #192e29; }
+.search:focus-within { box-shadow: 0 0 0 2px var(--green); }
+main { width: min(90%, 1392px); margin: 36px auto; }
+h1 { font-size: 30px; letter-spacing: -1px; }
+small { color: #61756e; font-size: 14px; letter-spacing: 0; font-weight: 500; }
+select,nav button,#toggle { font-size: 14px; padding: 8px 14px; border-radius: 10px; background: white; border: 1px solid var(--line); }
+nav { gap: 8px; margin: 20px 0 24px; flex-wrap: wrap; }
+button:hover,select:hover { border-color: #86bda9; color: var(--green); }
+button[aria-pressed=true] { background: var(--green); color: white; border-color: var(--green); }
+#grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,218px),1fr)); gap: 18px; }
+.card { display: grid; text-align: left; border-radius: 17px; background: white; padding: 7px; border: 1px solid var(--line); transition: box-shadow .2s, border-color .2s; }
+.card:hover { box-shadow: 0 8px 24px #28432f10; }
+.card[hidden] { display: none; }
+.card canvas { display: block; width: 100%; border-radius: 11px; background: radial-gradient(ellipse at top,#f8f9fa,#e8eeed); }
+.card b { margin: 11px 9px 2px; font-size: 16px; font-weight: 620; }
+code { font: 13px/1.5 ui-monospace, monospace; color: #62736e; }
+.card code { margin: 0 9px 8px; }
+#empty,#error { padding: 64px 0; text-align: center; }
+#reset { color: var(--green); text-decoration: underline; }
+dialog { padding: 0; width: min(94vw,960px); border: none; border-radius: 22px; color: inherit; }
+dialog[open] { display: grid; grid-template-columns: minmax(0,1fr) 290px; }
+dialog::backdrop { background: #0b292577; backdrop-filter: blur(6px); }
+body:has(dialog[open]) { overflow: hidden; }
+#viewport { position: relative; min-width: 0; height: min(68vh,570px); background: radial-gradient(#fafcfb,#e4ece9); }
+#viewport canvas { width: 100%; height: 100%; cursor: grab; display: block; }
+#viewport canvas:active { cursor: grabbing; }
+#close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; background: white; border-radius: 50%; font-size: 25px; }
+#angles { position: absolute; left: 50%; transform: translateX(-50%); bottom: 16px; padding: 4px; background: white; border-radius: 13px; white-space: nowrap; }
+#angles button { padding: 8px clamp(6px,1.7vw,12px); font-size: 13px; border-radius: 9px; }
+section { padding: 30px 24px; align-self: center; }
+h2 { font-size: 25px; margin: 6px 0; }
+#size { margin: 22px 0; font-size: 14px; }
+section select,#toggle { margin: 0 4px 8px 0; }
+.help { font-size: 13px; color: #60736d; margin-top: 14px; }
+@media(max-width:760px) {
+  header { flex-wrap: wrap; padding-block: 14px; }
+  .search { width: 100%; }
+  .search input { font-size: 16px; }
+  main { margin: 20px auto; }
+  h1 { font-size: 24px; }
+  nav { margin: 12px 0 18px; gap: 6px; }
+  nav button { padding: 6px 10px; }
+  #grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .card { padding: 4px; border-radius: 13px; }
+  .card b,.card code { margin-inline: 6px; overflow-wrap: anywhere; }
+  .card b { font-size: 14px; }
+  .card code { font-size: 11px; }
+  dialog[open] { grid-template-columns: minmax(0,1fr); }
+  #viewport { height: clamp(270px,46dvh,450px); }
+  section { padding: 18px; }
+  #size { margin: 12px 0; }
+}

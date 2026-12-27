@@ -2,6 +2,12 @@
 
 用 Three.js 几何体生成家具、家电和卫浴设施。组件只接收外观参数与显示状态，可以在没有账号、后端和网络的场景里运行。房间坐标、网络连接、设备标识和控制权限由调用方管理。此目录不含家庭布局、照片或设备注册表。
 
+## 模型预览
+
+安装依赖后运行 `pnpm preview`，打开 [本机模型库](http://127.0.0.1:4183/)。可以按中文名称、模型键和外观变体搜索，组合分类与特性筛选。点击卡片后拖动旋转、滚轮或双指缩放，选择固定视角重置缩放。详情显示当前可见几何的包围盒尺寸，支持切换外观和演示状态。
+
+运行 `pnpm build:preview` 生成独立静态目录 `dist/preview/`。使用 HTTP 静态服务器托管即可，Three.js 和模型模块均从相对路径加载。页面从 `MODEL_GROUPS` 读取清单，新增模型自动出现。可在 `preview/labels.js` 补充中文名和可选变体。
+
 ## 使用
 
 环境为 Node.js 24+、pnpm 10 和 Three.js 0.180.0。独立仓库可直接运行以下命令。模型检查在 Node 中运行，离线生成几何，不需要 WebGL。
@@ -49,7 +55,7 @@ component('airer').sync?.(rack, { selected: false, drops: [40] });
 | 卫浴 | `vanity`（`ceramic` 陶瓷盆）、`mirrorCabinet`（`halo` 圆角背光镜）、`toilet`、`shower`（`hand` 手持花洒）、`showerRail`、`glassDoor` |
 | 卫浴配件 | `tiledWall`、`bathWindow`、`tissuePouch` 挂式抽纸、`showerDrain` |
 | 餐区 | `diningSoffit` 围边吊顶、`pantryEnd` 通高侧柜、`door`（`flush` 柜墙隐形门，高度与门洞一致） |
-| 厨房和书房 | `applianceTower` 双开口高柜、`oven` 独立微蒸烤一体机、`heaterCabinet`、`rice`、`fridge`、`dishwasher`、`desk`、`laptop`、`tablet`、`computer` |
+| 厨房和书房 | `applianceTower` 双开口高柜、`oven` 独立微蒸烤一体机、`heaterCabinet`、`rice`、`fridge`、`dishwasher`、`desk`、`laptop`、`tablet`、`computer`、`evo2` 和 `evo4` 飞牛 NAS |
 
 用 `Object.keys(COMPONENTS)` 列出当前版本的全部模型。按实际安装尺寸设置 `width`、`height`、`depth`，再由宿主绑定设备和位置。示例只需组件键和外观参数，请勿附上家庭采购清单、序列号或实体 ID。
 

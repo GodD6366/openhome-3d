@@ -8,6 +8,8 @@
   "exports": { ".": "./src/index.ts" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "build:preview": "pnpm build && node scripts/preview.mjs",
+    "preview": "pnpm build && node scripts/preview.mjs --serve",
     "check": "pnpm run build && node scripts/check.mjs",
     "models": "tsc -p tsconfig.json && node scripts/catalog.mjs"
   },
