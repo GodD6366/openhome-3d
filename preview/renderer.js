@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createModel } from './models/index.js';
+import { component, createModel } from './models/index.js';
+
+// 商品预览按正立视角展示。宿主中摄像机保持倒装，仪表只使用宿主提供的读数。
+function previewModel(model, variant) {
+  const mesh = createModel({ model, variant });
+  if (model === 'camera') mesh.rotation.z = Math.PI;
+  return mesh;
+}
 
 const directions = {
   '3d': [.68, .45, 1], front: [0, 0, 1], back: [0, 0, -1],
@@ -47,6 +54,9 @@ export function createViewer(viewport) {
     const size = bounds.getSize(new THREE.Vector3());
     bounds.getCenter(controls.target);
     const direction = new THREE.Vector3(...directions[view]);
+    if (view === '3d' && mesh.name === 'massager') direction.set(-.58, size.y > .2 ? .22 : .72, 1);
+    if (view === '3d' && mesh.name === 'thermometer') direction.set(.3, .19, 1);
+    if (view === '3d' && mesh.name === 'camera') direction.set(.29, .15, 1);
     if (view === '3d' && mesh.name === 'sink') direction.set(.45, 1.64, 1);
     if (view === '3d' && mesh.name === 'evo2') direction.x *= -1;
     if (view === '3d' && size.y < size.z * .18) direction.y = 1.4;
@@ -68,7 +78,9 @@ export function createViewer(viewport) {
 
   function thumbnail(target) {
     const { model, variant } = target.dataset;
-    const mesh = createModel({ model, variant });
+    const mesh = previewModel(model, variant);
+    if (model === 'thermometer') component(model).sync(mesh, { selected: false, temperature: 23.6, humidity: 55 });
+    if (model === 'airer') component(model).sync(mesh, { selected: false, drops: [30, 21] });
     scene.add(mesh);
     try {
       fit(mesh, target.width, target.height, '3d', 1.32);
@@ -99,9 +111,9 @@ export function createViewer(viewport) {
   function show(entry, variant, active, view) {
     clear();
     angle = view;
-    current = createModel({ model: entry.model, variant });
+    current = previewModel(entry.model, variant);
     entry.definition.sync?.(current, {
-      selected: active, powered: active, humidity: 55,
+      selected: active, powered: active, temperature: active ? 26.8 : 23.6, humidity: active ? 37 : 55,
       opening: active ? 80 : 0, drops: active ? [65, 40] : [0, 0],
     });
     scene.add(current);

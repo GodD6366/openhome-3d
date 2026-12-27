@@ -60,6 +60,9 @@ function updatePreview() {
   }
   const size = viewer.show(selected, variant.value || undefined, active, angle);
   $('size').textContent = '模型宽 × 高 × 深（毫米） ' + size.join(' × ');
+  if (selected.model === 'thermometer') {
+    $('size').append(document.createElement('br'), '温湿度为演示数据');
+  }
   if (key === 'sink') {
     $('size').append(document.createElement('br'), '槽深约 ' + selected.definition.defaults.height + ' 毫米（估算）');
   }

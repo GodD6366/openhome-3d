@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { controls, disc, speaker } from './detail.ts';
+import { controls, disc, face, speaker } from './detail.ts';
 import { BLACK, GLASS, GREY, INK, IVORY, OAK, PIPING, SAND, SIGNS, SILVER, STEEL, STONE, WALNUT, WHITE, defineModels, plainCounter } from './kit.ts';
 import { sofaTable } from './sofa-table.ts';
 import { speakerPro2 } from './speaker-pro2.ts';
@@ -100,13 +100,17 @@ function doorHandles(kit: ModelKit) {
     // 门锁正面一体式拉手，背面为室内屏与旋钮。
     for (const side of SIGNS) {
       b(.33, .845, side * .061, .083, .43, .044, 0x544943, .012);
-      b(.33, .849, side * .084, .078, .421, .008, 0x151518, .004);
+      face(kit, .33, 1.06, side * .084, .075, .421, .008, .013, 0x151518);
     }
     disc(kit, .33, 1.235, .089, .031, 0x39383c);
     disc(kit, .33, 1.235, .091, .029, BLACK);
     disc(kit, .33, 1.235, .093, .007, 0x364354);
-    for (let i = 0; i < 4; i++) controls(kit, .33, 1.16 - .022 * i, .089, 3, .018);
-    disc(kit, .33, 1.06, .09, .011, 0x383536);
+    disc(kit, .33, 1.166, .089, .01, 0x383536);
+    disc(kit, .33, 1.166, .091, .006, BLACK);
+    for (let i = 0; i < 4; i++) controls(kit, .33, 1.138 - .021 * i, .089, 3, .018);
+    disc(kit, .33, 1.05, .09, .009, 0x383536);
+    disc(kit, .33, 1.05, .092, .007, BLACK);
+    b(.33, .838, .069, .039, .01, .027, INK, .004);
     disc(kit, .33, .898, .09, .007, 0xad9272);
     b(.33, 1.143, -.089, .069, .1, .005, GLASS, .002);
     disc(kit, .33, .978, -.092, .021, GREY, .02);

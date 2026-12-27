@@ -25,6 +25,19 @@ export function shell({ add }: ModelKit, width: number, height: number, depth: n
   add(geo.rotateX(-Math.PI / 2), x, y + bevel, z, color);
 }
 
+/** 沿 +Z 挤出圆角面板。平面转角半径独立于面板厚度。 */
+export function face({ add }: ModelKit, x: number, y: number, z: number, w: number, h: number,
+  depth: number, radius: number, color: number) {
+  const a = w / 2, b = h / 2, r = Math.min(a, b, radius);
+  const profile = new THREE.Shape();
+  for (let i = 0; i < 4; i++) {
+    profile.absarc((i === 0 || i === 3 ? 1 : -1) * (a - r), (i < 2 ? 1 : -1) * (b - r),
+      r, i * Math.PI / 2, (i + 1) * Math.PI / 2, false);
+  }
+  const geometry = new THREE.ExtrudeGeometry(profile, { depth, bevelEnabled: false, curveSegments: 4 });
+  add(geometry, x, y, z - depth / 2, color);
+}
+
 /** 正面圆片以圆心定位，便于让镜筒、镜片和镶边同轴。 */
 export function disc({ add }: ModelKit, x: number, y: number, z: number, r: number, color: number, depth = .002) {
   add(new THREE.CylinderGeometry(r, r, depth, r > .06 ? 56 : 24).rotateX(Math.PI / 2), x, y, z, color);

@@ -82,6 +82,7 @@ export interface ModelState {
   selected: boolean;
   simplified?: boolean;
   powered?: boolean;
+  temperature?: number;
   humidity?: number;
   opening?: number;
   drops?: readonly (number | undefined)[];

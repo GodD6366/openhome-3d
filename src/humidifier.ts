@@ -6,7 +6,7 @@ import { SIGNS, parts } from './kit.ts';
 import type { ModelDefinition, ModelKit } from './kit.ts';
 
 export const MAX_SIZE = { width: 330, depth: 330, height: 850 };
-const WHITE = 0xf4f4f3, ALLOY = 0xb7b9bb, FAN = 0x1c1c20;
+const WHITE = 0xf4f4f3, ALLOY = 0xb7b9bb;
 const HALF = .165, RADIUS = .028, EDGE = HALF - RADIUS;
 const TANK = .18, DECK = .72, LID = .85;
 
@@ -26,7 +26,7 @@ function rounded(width: number, bottom: number, top: number, r: number) {
 /** 四面都有开口。外框和内框之间逐段连接，让下沿斜面和侧壁具有真实深度。 */
 function surround({ add }: ModelKit, base: boolean) {
   const low = base ? .009 : .662, high = base ? TANK : LID;
-  const finish = base ? ALLOY : WHITE;
+  const finish = base ? 0xd3d4d5 : WHITE;
   const face = new THREE.Shape([
     new THREE.Vector2(-EDGE, low), new THREE.Vector2(EDGE, low),
     new THREE.Vector2(EDGE, high), new THREE.Vector2(-EDGE, high),
@@ -49,14 +49,14 @@ function surround({ add }: ModelKit, base: boolean) {
     const rim = new THREE.BufferGeometry();
     rim.setAttribute('position', new THREE.Float32BufferAttribute(xyz, 3));
     rim.computeVertexNormals();
-    place(rim, base ? 0xa5a8ac : 0xeeeeed);
+    place(rim, base ? 0xb2b6bc : 0xeeeeed);
     const corner = new THREE.CylinderGeometry(RADIUS, RADIUS, high - low, 12, 1, true, 0, Math.PI / 2);
     add(corner.translate(EDGE, 0, EDGE).rotateY(angle), 0, (low + high) / 2, 0, finish);
     if (!base) {
       // 透过相邻两面能看到立柱内侧。
       const back = new THREE.Shape(rounded(.288, low, high, .001));
       back.holes.push(new THREE.Path(inner));
-      place(new THREE.ShapeGeometry(back).rotateY(Math.PI).translate(0, 0, -depth), FAN);
+      place(new THREE.ShapeGeometry(back).rotateY(Math.PI).translate(0, 0, -depth), 0xbbbec2);
     }
   }
 }
@@ -87,18 +87,35 @@ function intake({ add, b }: ModelKit) {
   for (let i = 0; i < 6; i++) b(HALF + .0005, .574 + i * .008, .096, .0004, .0013, .033, 0x7d8186);
 }
 
+/** 四面窗口分别表现水箱内胆和滤芯，用顶点色模拟折光，保持单一不透明材质。 */
+function reservoir(kit: ModelKit) {
+  const { add, b } = kit;
+  shell(kit, .285, .036, .285, .017, .015, 0xb9c0c8, .004);
+  shell(kit, .284, .024, .284, .017, .156, 0xbfc6cc, .004);
+  for (let i = 0; i < 4; i++) {
+    const angle = i * Math.PI / 2;
+    const panel = new THREE.PlaneGeometry(.25, .11, 18, 2);
+    add(panel.translate(0, .104, .114).rotateY(angle), 0, 0, 0, 0xbac6d3,
+      (x,y,z) => .79 + .18 * Math.cos(77 * (i % 2 ? z : x) + y * 11) + .6 * y);
+    add(new THREE.BoxGeometry(.237, .005, .013).translate(0, .12, .123).rotateY(angle), 0, 0, 0, 0x99a6b4);
+    add(new THREE.CylinderGeometry(.034, .03, .102, 20).translate(0, .105, .102).rotateY(angle), 0, 0, 0, 0xa1b0c0);
+    add(new THREE.BoxGeometry(.012, .093, .007).translate(0, .104, .135).rotateY(angle), 0, 0, 0, 0xc1cedb);
+  }
+  for (const x of SIGNS) for (const z of SIGNS) b(x * .123, .049, z * .123, .016, .11, .016, 0xb4bfcc);
+}
+
 function outlet({ add, c, b }: ModelKit) {
   // 向下收窄的导流锥和水平环形风栅。
   const cone = [[.066, DECK], [.073, .724], [.105, .776], [.123, .797], [.14, .806]];
-  add(new THREE.LatheGeometry(cone.map(([x,y]) => new THREE.Vector2(x,y)), 64), 0, 0, 0, FAN);
-  b(0, .662, 0, .288, DECK - .662, .288, 0x141419);
+  add(new THREE.LatheGeometry(cone.map(([x,y]) => new THREE.Vector2(x,y)), 64), 0, 0, 0, 0xe5e6e7);
+  b(0, .662, 0, .288, DECK - .662, .288, 0xbdbec3);
   c(0, DECK, 0, .139, .001, 0x090a0d);
   for (let i = 0; i < 60; i++) {
     const angle = i * Math.PI / 30;
     add(new THREE.BoxGeometry(.002, .004, .067).translate(0, 0, .104).rotateY(angle), 0, DECK + .002, 0, 0x48484c);
   }
   for (const r of [.073,.138]) add(new THREE.TorusGeometry(r, .0016, 5, 64).rotateX(Math.PI / 2), 0, DECK + .004, 0, 0x434347);
-  add(new THREE.PlaneGeometry(.288, .288).rotateX(Math.PI / 2), 0, .806, 0, FAN);
+  add(new THREE.PlaneGeometry(.288, .288).rotateX(Math.PI / 2), 0, .806, 0, 0xc1c4c6);
 }
 
 /** 顶部注水盘采用旋转剖面，中心圆屏略高于盘底。 */
@@ -134,8 +151,7 @@ function build(kit: ModelKit) {
   const { b, add } = kit;
   for (const x of SIGNS) for (const z of SIGNS) b(.115*x, 0, .115*z, .032, .012, .032, 0x39393a);
   shell(kit, .329, .009, .329, .028, .006, ALLOY, .002);
-  shell(kit, .281, .153, .281, .015, .019, 0x22232a);
-  shell(kit, .282, .052, .282, .015, .107, 0x303139, .001);
+  reservoir(kit);
   surround(kit, true);
   shell(kit, .33, .482, .33, RADIUS, TANK, WHITE, .0001);
   intake(kit);
