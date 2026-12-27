@@ -65,8 +65,9 @@ export function createViewer(viewport) {
     return size.multiplyScalar(1000).round().toArray();
   }
 
-  function thumbnail(model, target) {
-    const mesh = createModel({ model });
+  function thumbnail(target) {
+    const { model, variant } = target.dataset;
+    const mesh = createModel({ model, variant });
     scene.add(mesh);
     try {
       fit(mesh, target.width, target.height, '3d', 1.32);

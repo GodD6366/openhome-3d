@@ -14,17 +14,24 @@
   </div>
   <label class="search">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-    <input type="search" id="q" placeholder="搜索名称、模型键或变体" aria-label="搜索模型">
+    <input type="search" id="q" placeholder="搜索产品名、型号代码或模型键" aria-label="搜索模型">
   </label>
 </header>
 <main>
   <div class="heading">
     <h1>模型库 <small id="count" aria-live="polite"></small></h1>
+    <div class="filters">
+    <select id="source" aria-label="型号来源">
+      <option value="">全部来源</option><option value="product">实物型号</option>
+      <option value="part">产品部件</option><option value="approximate">近似外观</option>
+      <option value="generic">通用模型</option>
+    </select>
     <select id="kind" aria-label="模型特性">
       <option value="">全部特性</option><option value="sync">支持状态切换</option>
       <option value="variants">多种外观</option><option value="compact">支持简化</option>
       <option value="overhead">顶部安装</option><option value="light">灯光</option>
     </select>
+    </div>
   </div>
   <nav id="groups" aria-label="模型分类"></nav>
   <div id="grid"></div>
@@ -43,7 +50,11 @@
   <section>
     <small id="category"></small>
     <h2 id="title"></h2>
-    <code id="key"></code>
+    <div id="reference">
+      <code id="productCode"></code>
+      <a id="official" target="_blank" rel="noopener noreferrer">官方产品资料 ↗</a>
+    </div>
+    <p>建模键 <code id="key"></code></p>
     <p id="size"></p>
     <select id="variant" aria-label="外观变体"></select>
     <button id="toggle">切换状态</button>

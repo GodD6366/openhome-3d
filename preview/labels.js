@@ -15,9 +15,9 @@ export const labels = {
   bathMat: '浴室地垫', glassDoor: '玻璃门', bed: '床', bedRail: '床护栏', wardrobe: '衣柜',
   niche: '壁龛', portal: '门框', windowFrame: '窗框', tvStand: '电视支架', stool: '矮凳', planter: '盆栽',
   networkOutlet: '网口面板', ethernetPlug: 'RJ45 水晶头', wiringPanel: '弱电箱盖', vent: '空调风口',
-  ceiling: '吸顶灯', strip: '灯带', downlight: '筒灯', spot: '射灯', cabinet: '橱柜', upper: '吊柜',
-  heaterCabinet: '热水器柜', tiles: '瓷砖', splash: '防溅板', diningSoffit: '围边吊顶',
-  pantryEnd: '通高侧柜', pantry: '餐边柜', fridge: '冰箱', applianceTower: '电器高柜',
+  ceiling: '吸顶灯', strip: '灯带', downlight: '筒灯', spot: '射灯', cabinet: '橱柜',
+  waterHeater: '燃气热水器', tiles: '瓷砖', splash: '防溅板',
+  fridge: '冰箱',
   oven: '微蒸烤一体机', dishwasher: '洗碗机', sink: '水槽', hob: '灶台', hood: '油烟机', rice: '电饭煲',
   door: '房门', fullMirror: '穿衣镜', entryCabinet: '玄关柜', panel: '开关面板', socket: '插座面板',
   meter: '数字仪表', table: '餐桌', chair: '餐椅', sofa: '沙发', sheer: '纱帘', curtain: '窗帘',
@@ -30,7 +30,7 @@ export const labels = {
 
 export const variants = {
   smartPlug: ['two','four','wifi','gateway'], meshRouter: ['main'], thermometer: ['mini'],
-  massager: ['neck'], wallWasher: ['white'], airer: ['dual'], camera: ['dual'], bathFan: ['dual'],
+  massager: ['waist','neck'], wallWasher: ['white'], airer: ['flush','dual'], camera: ['dual'], bathFan: ['dual'],
   vanity: ['ceramic','dark'], mirrorCabinet: ['halo','shelf'], toilet: ['smart'], shower: ['hand','rain'],
   glassDoor: ['matte'], bed: ['mist','sage','rose'], wardrobe: ['warm'], niche: ['house'],
   windowFrame: ['frosted'], ethernetPlug: ['gland'], vent: ['linear'], ceiling: ['round'], spot: ['recessed'],

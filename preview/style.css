@@ -61,3 +61,18 @@ section select,#toggle { margin: 0 4px 8px 0; }
   section { padding: 18px; }
   #size { margin: 12px 0; }
 }
+.filters { display: flex; gap: 8px; }
+.card { align-content: start; position: relative; min-width: 0; }
+.card b,.card code,#productCode { overflow-wrap: anywhere; }
+.card small { position: absolute; top: 13px; left: 13px; border-radius: 6px; font-size: 11px; padding: 3px 7px; background: #ffffffdf; }
+.card small[data-type=product] { color: #116149; background: #d8f5e9ed; }
+.card small[data-type=approximate] { color: #894f11; }
+#reference { margin: 10px 0 20px; }
+#reference a { display: block; color: var(--green); font-size: 14px; margin-top: 6px; }
+#variant { max-width: 100%; }
+@media(max-width:600px) {
+  .heading { flex-wrap: wrap; }
+  .filters { width: 100%; }
+  .filters select { flex: 1; }
+  .card small { top: 6px; left: 6px; font-size: 10px; padding: 2px 4px; }
+}

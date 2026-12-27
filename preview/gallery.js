@@ -1,11 +1,17 @@
 import { MODEL_GROUPS } from './models/index.js';
 import { groups, labels, variants } from './labels.js';
+import { products } from './products.js';
 import { createViewer } from './renderer.js';
 
 const $ = id => document.getElementById(id);
 const dialog = document.querySelector('dialog');
 const query = $('q'), kind = $('kind'), variant = $('variant');
 const entries = [];
+const source = $('source');
+const types = { product: '实物型号', part: '产品部件', approximate: '近似外观', generic: '通用模型' };
+const modelKey = (model, option) => option ? model + '/' + option : model;
+// 这三类的默认几何已有对应的命名外观，避免重复列出相同设备。
+const namedDefaults = new Set(['massager', 'airer', 'smartPlug']);
 let group = '', selected, viewer, angle, active;
 const normalize = text => text.toLowerCase().replace(/[\s_-]/g, '');
 const pending = new Set();
@@ -19,7 +25,7 @@ function queue() {
     const canvas = pending.values().next().value;
     pending.delete(canvas);
     try {
-      viewer.thumbnail(canvas.dataset.model, canvas);
+      viewer.thumbnail(canvas);
       canvas.dataset.ready = 'true';
       observer.unobserve(canvas);
     } catch (error) {
@@ -39,23 +45,32 @@ const observer = new IntersectionObserver(changes => {
 }, { rootMargin: '300px' });
 
 function updatePreview() {
+  const key = modelKey(selected.model, variant.value);
+  const product = products[key];
+  $('category').textContent = (groups[selected.group] ?? selected.group) + ' · ' + types[product?.kind ?? 'generic'];
+  $('title').textContent = product?.name ?? selected.label;
+  $('key').textContent = key;
+  $('reference').hidden = !product;
+  $('productCode').textContent = product?.code ?? '';
+  $('official').href = product?.url ?? '';
   $('toggle').setAttribute('aria-pressed', String(active));
   for (const button of $('angles').children) {
     button.setAttribute('aria-pressed', String(angle === button.dataset.view));
   }
   const size = viewer.show(selected, variant.value || undefined, active, angle);
-  $('size').textContent = '宽 × 高 × 深（毫米） ' + size.join(' × ');
+  $('size').textContent = '模型宽 × 高 × 深（毫米） ' + size.join(' × ');
 }
 
 function openPreview(entry) {
   selected = entry;
   active = false;
   angle = '3d';
-  $('category').textContent = groups[entry.group] ?? entry.group;
-  $('title').textContent = entry.label;
-  $('key').textContent = entry.model;
-  variant.replaceChildren(new Option('默认外观', ''), ...entry.variants.map(v => new Option(v, v)));
-  variant.hidden = !entry.variants.length;
+  variant.replaceChildren(...entry.options.map(option => {
+    const product = products[modelKey(entry.model, option)];
+    return new Option(product?.name ?? (option || '默认外观'), option);
+  }));
+  variant.value = entry.option;
+  variant.hidden = entry.options.length === 1;
   $('toggle').hidden = !entry.definition.sync;
   dialog.showModal();
   updatePreview();
@@ -71,7 +86,10 @@ $('angles').onclick = event => {
 variant.onchange = updatePreview;
 $('toggle').onclick = () => { active = !active; updatePreview(); };
 
-function addCard(group, model, definition) {
+function addCard(group, model, definition, options, option) {
+  const id = modelKey(model, option);
+  const product = products[id];
+  const type = product?.kind ?? 'generic';
   const label = labels[model] ?? model;
   const card = document.createElement('button');
   card.className = 'card';
@@ -79,14 +97,21 @@ function addCard(group, model, definition) {
   canvas.width = 480;
   canvas.height = 332;
   canvas.dataset.model = model;
+  if (option) canvas.dataset.variant = option;
   const title = document.createElement('b');
-  title.textContent = label;
+  title.textContent = product?.name ?? label;
   const key = document.createElement('code');
-  key.textContent = model;
-  card.append(canvas, title, key);
-  const options = variants[model] ?? [];
-  const search = [model, label, groups[group] ?? group, group, ...options].map(normalize).join(' ');
-  const entry = { model, label, group, definition, card, variants: options, search };
+  key.textContent = product?.code ?? id;
+  const tag = document.createElement('small');
+  tag.textContent = types[type];
+  tag.dataset.type = type;
+  card.append(canvas, tag, title, key);
+  const keywords = [id, label, groups[group] ?? group, group, product?.name, product?.code];
+  if (product?.name.includes('Xiaomi')) keywords.push('小米');
+  if (product?.code) keywords.push('米家', '小米');
+  if (!option) keywords.push(...options.filter(v => !products[modelKey(model, v)]));
+  const search = keywords.filter(Boolean).map(normalize).join(' ');
+  const entry = { model, label, group, definition, card, options, option, search, type };
   entries.push(entry);
   if (viewer) {
     card.onclick = () => openPreview(entry);
@@ -102,11 +127,11 @@ function filter() {
   const words = query.value.trim().split(/\s+/).map(normalize);
   let count = 0;
   for (const entry of entries) {
-    const match = kind.value === 'variants' ? entry.variants.length : !kind.value || entry.definition[kind.value];
-    entry.card.hidden = !(match && (!group || entry.group === group) && words.every(word => entry.search.includes(word)));
+    const match = kind.value === 'variants' ? entry.options.length > 1 : !kind.value || entry.definition[kind.value];
+    entry.card.hidden = !(match && (!source.value || source.value === entry.type) && (!group || entry.group === group) && words.every(word => entry.search.includes(word)));
     if (!entry.card.hidden) count++;
   }
-  $('count').textContent = count === entries.length ? count + ' 个模型' : count + ' / ' + entries.length;
+  $('count').textContent = count === entries.length ? models.length + ' 个模型 · ' + count + ' 个条目' : count + ' / ' + entries.length + ' 个条目';
   $('empty').hidden = count !== 0;
   for (const button of $('groups').children) button.setAttribute('aria-pressed', String(group === button.dataset.group));
 }
@@ -132,7 +157,12 @@ const models = Object.entries(MODEL_GROUPS).flatMap(([id, items]) =>
   Object.entries(items).map(([model, definition]) => ({ id, model, definition })));
 const rank = model => order.includes(model) ? order.indexOf(model) : order.length;
 models.sort((a, b) => rank(a.model) - rank(b.model));
-for (const { id, model, definition } of models) addCard(id, model, definition);
-query.oninput = kind.onchange = filter;
-$('reset').onclick = () => { group = query.value = kind.value = ''; filter(); query.focus(); };
+for (const { id, model, definition } of models) {
+  const options = [...(namedDefaults.has(model) ? [] : ['']), ...(variants[model] ?? [])];
+  for (const option of options) {
+    if (!option || products[modelKey(model, option)]) addCard(id, model, definition, options, option);
+  }
+}
+query.oninput = source.onchange = kind.onchange = filter;
+$('reset').onclick = () => { group = query.value = source.value = kind.value = ''; filter(); query.focus(); };
 filter();

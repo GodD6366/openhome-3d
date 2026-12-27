@@ -4,9 +4,13 @@
 
 ## 模型预览
 
-安装依赖后运行 `pnpm preview`，打开 [本机模型库](http://127.0.0.1:4183/)。可以按中文名称、模型键和外观变体搜索，组合分类与特性筛选。点击卡片后拖动旋转、滚轮或双指缩放，选择固定视角重置缩放。详情显示当前可见几何的包围盒尺寸，支持切换外观和演示状态。
+安装依赖后运行 `pnpm preview`，打开 [本机模型库](http://127.0.0.1:4183/)。可以按商品名、米家型号代码、模型键和外观变体搜索，组合分类与特性筛选。点击卡片后拖动旋转、滚轮或双指缩放，选择固定视角重置缩放。详情显示当前可见几何的包围盒尺寸，支持切换外观和演示状态。
 
 运行 `pnpm build:preview` 生成独立静态目录 `dist/preview/`。使用 HTTP 静态服务器托管即可，Three.js 和模型模块均从相对路径加载。页面从 `MODEL_GROUPS` 读取清单，新增模型自动出现。可在 `preview/labels.js` 补充中文名和可选变体。
+
+产品参考按 `模型键/变体` 记录在 `preview/products.js`。不同商品分别展示，通用外观不继承其他型号。详情中的尺寸是可见模型包围盒，实际产品规格以官方资料为准。只有主动打开产品链接时才访问外部站点。
+
+冰箱 `fridge` 和燃气热水器 `waterHeater` 仅生成设备。原有安装柜和吊顶请在宿主单独注册与摆放。
 
 ## 使用
 
@@ -37,7 +41,7 @@ component('airer').sync?.(rack, { selected: false, drops: [40] });
 
 - `ModelSpec` 中的宽、深、高以毫米计。局部坐标以米计，Y 轴向上，正面朝 +Z。常规家具以底面中心定位，挂件和吊装件按安装面定位。尺寸参数调节各组件声明使用的部分，固定细节保留原比例。模型尺寸为可视化近似值。
 - `COMPONENTS` 是可枚举的组件表，`ModelKey` 是键名联合类型。未知键生成中性占位模型。外观和动态状态互相独立，每个实例持有自己的几何与材质。
-- `component(key).sync` 只更新该实例。窗帘用 `opening` 表示开度百分比，晾衣机用 `drops` 表示从完全收起到放下的行程百分比。加湿器（`humidifier`） 用 `powered` 控制屏幕，`humidity` 传当前相对湿度（0 到 100），未传时不显示数字。单杆传 `[0]` 隐藏杆和吊索，双杆传 `[0, 65]` 只降下第二根。未上报的位置传 `undefined` 保留上次姿态。柜门可根据 `selected` 展开。
+- `component(key).sync` 只更新该实例。窗帘用 `opening` 表示开度百分比，晾衣机用 `drops` 表示从完全收起到放下的行程百分比。加湿器（`humidifier`） 用 `powered` 控制屏幕，`humidity` 传当前相对湿度（0 到 100），未传时不显示数字。单杆传 `[0]` 隐藏杆和吊索，双杆传 `[0, 65]` 只降下第二根。未上报的位置传 `undefined` 保留上次姿态。
 - `fade`、`overhead`、`light` 是供场景决定背面透明、顶部显隐及光源形状的元数据。渲染器、选取、权限与实控都在组件之外。
 - 移除实例时，先从场景移除，再遍历子网格释放几何。内置组件的子网格与主网格共享一个材质，只需释放一次。
 
@@ -54,8 +58,8 @@ component('airer').sync?.(rack, { selected: false, drops: [40] });
 | 居室 | `bed`（`mist` 雾蓝灰、`sage` 鼠尾草绿）、`bedRail`、`wardrobe`、`niche`、`curtain`、`sheer`、`tvStand`、`drawer`（`stacked` 双抽开放式沙发边几）、`speaker`（可选 `pro`、`pro2`、`play`） |
 | 卫浴 | `vanity`（`ceramic` 陶瓷盆）、`mirrorCabinet`（`halo` 圆角背光镜）、`toilet`、`shower`（`hand` 手持花洒）、`showerRail`、`glassDoor` |
 | 卫浴配件 | `tiledWall`、`bathWindow`、`tissuePouch` 挂式抽纸、`showerDrain` |
-| 餐区 | `diningSoffit` 围边吊顶、`pantryEnd` 通高侧柜、`door`（`flush` 柜墙隐形门，高度与门洞一致） |
-| 厨房和书房 | `applianceTower` 双开口高柜、`oven` 独立微蒸烤一体机、`heaterCabinet`、`rice`、`fridge`、`dishwasher`、`desk`、`laptop`、`tablet`、`computer`、`evo2` 和 `evo4` 飞牛 NAS |
+| 餐区 | `door`（`flush` 柜墙隐形门，高度与门洞一致） |
+| 厨房和书房 | `oven` 独立微蒸烤一体机、`waterHeater`、`rice`、`fridge`、`dishwasher`、`desk`、`laptop`、`tablet`、`computer`、`evo2` 和 `evo4` 飞牛 NAS |
 
 用 `Object.keys(COMPONENTS)` 列出当前版本的全部模型。按实际安装尺寸设置 `width`、`height`、`depth`，再由宿主绑定设备和位置。示例只需组件键和外观参数，请勿附上家庭采购清单、序列号或实体 ID。
 

@@ -189,7 +189,7 @@ export function createModelEffect(spec: ModelSpec, effect: ModelEffect) {
       case 'rice': panel(ARC, amber, .27, .27, 0, .25, 0, flat); break;
       case 'oven': panel(GLOW, amber, .404, .218, 0, .193, .262); break;
       case 'dishwasher': panel(GLOW, ice, .38, .022, 0, .813, .044); break;
-      case 'heaterCabinet': panel(GLOW, ice, .32, .022, 0, -.008, .165); break;
+      case 'waterHeater': panel(GLOW, ice, .104, .018, 0, .154, .12); break;
       case 'fridge': panel(GLOW, ice, .76, .028, 0, .89, .36); break;
       case 'computer': panel(GLOW, mint, .022, .022, .06, .501, .167, flat); break;
       case 'monitor': panel(GLOW, mint, .032, .007, .28, .205, .024); break;
