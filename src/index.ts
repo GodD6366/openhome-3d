@@ -77,6 +77,7 @@ export function createModel(spec: ModelSpec, definition = component(spec.model))
 }
 
 // Host scene geometry uses the same basis as the catalog models.
+export { cabinetWithSinks } from './sink.ts';
 export { OAK, parts, SIGNS } from './kit.ts';
 export { bathOutline, haloGlass } from './bath-details.ts';
 export { FLUSH_DOOR_HEIGHT, flushDoor, MIRROR_SIZE, mirrorGlass } from './living.ts';

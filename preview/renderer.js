@@ -47,6 +47,7 @@ export function createViewer(viewport) {
     const size = bounds.getSize(new THREE.Vector3());
     bounds.getCenter(controls.target);
     const direction = new THREE.Vector3(...directions[view]);
+    if (view === '3d' && mesh.name === 'sink') direction.set(.45, 1.64, 1);
     if (view === '3d' && mesh.name === 'evo2') direction.x *= -1;
     if (view === '3d' && size.y < size.z * .18) direction.y = 1.4;
     if (view === '3d' && ['airer', 'ceiling', 'downlight', 'spot', 'bathFan'].includes(mesh.name)) direction.y = -1.4;

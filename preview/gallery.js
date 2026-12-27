@@ -53,12 +53,16 @@ function updatePreview() {
   $('reference').hidden = !product;
   $('productCode').textContent = product?.code ?? '';
   $('official').href = product?.url ?? '';
+  $('official').textContent = key === 'sink' ? '净水器资料 ↗' : '官方产品资料 ↗';
   $('toggle').setAttribute('aria-pressed', String(active));
   for (const button of $('angles').children) {
     button.setAttribute('aria-pressed', String(angle === button.dataset.view));
   }
   const size = viewer.show(selected, variant.value || undefined, active, angle);
   $('size').textContent = '模型宽 × 高 × 深（毫米） ' + size.join(' × ');
+  if (key === 'sink') {
+    $('size').append(document.createElement('br'), '槽深约 ' + selected.definition.defaults.height + ' 毫米（估算）');
+  }
 }
 
 function openPreview(entry) {

@@ -31,7 +31,7 @@ export const products = {
   dishwasher: mi('米家智能嵌入式洗碗机 16 套 P2', 'xiaomi.dishwasher.p116'),
   hob: shop('米家 P2 烟灶套装 · 定时灶 5200W', 20444, 'approximate'),
   waterHeater: mi('米家智能净垢双循环燃气热水器 P10 16L', 'xiaomi.waterheater.ymm6'),
-  sink: mi('米家即热净水器 Q1000 · 龙头', 'xiaomi.waterpuri.q1000', 'part'),
+  sink: mi('单槽水槽 · OL-CFL009 龙头与米家 Q1000 净水龙头', 'xiaomi.waterpuri.q1000', 'part'),
   waterUnit: mi('米家即热净水器 Q1000 · 主机', 'xiaomi.waterpuri.q1000', 'part'),
   'door/lock': mi('小米智能门锁 M30 Pro · 门锁组件', 'xiaomi.lock.s20pro', 'part'),
   vent: mi('米家中央空调 Pro · 风口', 'xiaomi.airc.arf1r1', 'part'),

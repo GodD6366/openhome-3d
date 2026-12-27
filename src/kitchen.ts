@@ -1,18 +1,11 @@
 import * as THREE from 'three';
 
 import { controls, disc, shell } from './detail.ts';
-import { BLACK, GREY, INK, IVORY, OAK, SIGNS, SILVER, STEEL, STONE, WHITE, defineModels, plainCounter } from './kit.ts';
+import { BLACK, GREY, INK, OAK, SIGNS, SILVER, STEEL, STONE, WHITE, defineModels } from './kit.ts';
+import { cabinetWithSinks, sink } from './sink.ts';
 
 export const kitchen = defineModels({
-  cabinet: {
-    landmark: true, compact: plainCounter,
-    build({ b, doors, w, d }) {
-      b(0, 0, -.045, w - .02, .115, d - .12, GREY);
-      b(0, .095, -.016, w, .755, d - .035, 0xa29486);
-      doors(w, .1, .718, d / 2 - .02, Math.round(w / .53));
-      b(0, .85, 0, w + .003, .05, d + .022, IVORY, .008);
-    },
-  },
+  cabinet: cabinetWithSinks([]),
   waterHeater: {
     build(kit) {
       const { b, c } = kit;
@@ -86,23 +79,7 @@ export const kitchen = defineModels({
       controls(kit, 0, .811, .042, 9, .038, STEEL);
     },
   },
-  sink: {
-    build({ b, c, add }) {
-      b(0, 0, 0, .787, .012, .42, STEEL, .006);
-      b(0, .011, 0, .734, .009, .382, 0x596472, .004);
-      c(-.232, .02, .052, .04, .003, SILVER);
-      c(.05, .01, -.237, .017, .246, STEEL);
-      add(new THREE.TorusGeometry(.097, .015, 8, 22, Math.PI).rotateY(Math.PI / 2), .05, .256, -.14, SILVER);
-      c(.05, .182, -.043, .023, .08, STEEL);
-      // 即热龙头独立于冷热水龙头，过滤主机藏在柜内。
-      c(.255, 0, -.228, .026, .008, STEEL);
-      c(.255, .008, -.228, .019, .207, GREY);
-      b(.255, .196, -.161, .044, .041, .18, GREY, .016);
-      b(.255, .235, -.161, .038, .004, .166, BLACK, .002);
-      c(.255, .187, -.093, .013, .01, STEEL);
-      for (let i = 0; i < 4; i++) c(.255, .239, -.108 - .034 * i, .004, .001, i ? SILVER : 0xe09452);
-    },
-  },
+  sink,
   hob: {
     build({ b, c, add }) {
       b(0, 0, 0, .779, .025, .427, 0x19191e, .012);
